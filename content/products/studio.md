@@ -17,8 +17,8 @@ title = "One host or Kubernetes"
 text = "The same product on one small host without containers and on a Kubernetes cluster. Neither is a reduced mode."
 
 [[extra.highlights]]
-title = "No per-seat licence"
-text = "Adding a colleague costs a user account, not a purchase order."
+title = "Free for every colleague"
+text = "Everyone in the organisation can have a session. Adding a person means adding a user account."
 +++
 
 ## Where it stands
