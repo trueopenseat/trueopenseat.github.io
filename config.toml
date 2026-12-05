@@ -1,6 +1,6 @@
 base_url = "https://trueopenseat.github.io"
 title = "OpenSeat"
-description = "True open-source products, free of charge, for everyone."
+description = "Software that used to be sold by the seat, open and free for everyone to host, deploy and extend."
 default_language = "en"
 
 compile_sass = true

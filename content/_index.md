@@ -1,18 +1,18 @@
 +++
-title = "True open-source products, free of charge, for everyone."
+title = "The launch is free. The seat is yours."
 
 [extra]
-lead = "OpenSeat builds server software for data teams and gives it away, whole. Open source and completely free is a fair offer."
+lead = "Software that used to be sold by the seat, open and free for everyone to host, deploy and extend. Open source and completely free is a fair offer."
 
 [[extra.principles]]
-title = "Truly open source"
-text = "Every product is published under the Apache-2.0 licence. The open-source version is the product, not a cut-down edition of something else."
+title = "A fair price: zero"
+text = "No licence fee, no price per seat, no paid edition. A team of five and an organisation of five thousand get the same software."
 
 [[extra.principles]]
-title = "Free of charge"
-text = "No licence fee and no price per seat. A team of five and an organisation of five thousand get the same software for the same price: nothing."
+title = "Secure by informed choice"
+text = "The software tells you what it protects on your host and what it does not, so your team picks the right configuration knowingly."
 
 [[extra.principles]]
-title = "Yours to run"
-text = "The products run on infrastructure your organisation controls, from one small host to a cluster. Your data and your users stay with you."
+title = "Built to be extended"
+text = "New kinds of apps, sessions and packages are added by the community, not held back for a paid tier."
 +++
