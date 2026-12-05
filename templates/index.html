@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-name">
+      <span class="hero-wordmark">{{ config.title }}</span>
+      <span class="hero-ipa" aria-label="pronounced open seat">{{ config.extra.pronunciation }}</span>
+    </p>
+    <h1>{{ section.title }}</h1>
+    <p class="lead">{{ section.extra.lead }}</p>
+    <p class="hero-actions">
+      {%- for p in section.pages -%}
+        {%- if p.slug == "manifesto" %}
+      <a class="button" href="{{ p.permalink }}">Read the manifesto</a>
+        {%- endif -%}
+      {%- endfor %}
+      <a class="button button-quiet" href="{{ get_url(path='@/products/_index.md') }}">See the products</a>
+    </p>
+  </div>
+</section>
+
+<section class="wrap">
+  <ul class="principles">
+    {% for item in section.extra.principles -%}
+    <li>
+      <h2>{{ item.title }}</h2>
+      <p>{{ item.text }}</p>
+    </li>
+    {% endfor -%}
+  </ul>
+</section>
+
+{% if section.content %}
+<section class="wrap narrow prose">
+  {{ section.content | safe }}
+</section>
+{% endif %}
+
+{% set products = get_section(path="products/_index.md") %}
+<section class="wrap">
+  <h2 class="section-title">Products</h2>
+  <ul class="cards">
+    {% for product in products.pages -%}
+    {% include "partials/product-card.html" %}
+    {% endfor -%}
+  </ul>
+</section>
+
+{% set blog = get_section(path="blog/_index.md") %}
+{% if blog.pages %}
+<section class="wrap">
+  <h2 class="section-title">From the blog</h2>
+  <ul class="post-list">
+    {% for post in blog.pages | slice(end=3) -%}
+    <li>
+      <a href="{{ post.permalink }}">{{ post.title }}</a>
+      <time class="meta" datetime="{{ post.date }}">{{ post.date | date(format="%-d %B %Y") }}</time>
+    </li>
+    {% endfor -%}
+  </ul>
+  <p><a href="{{ blog.permalink }}">All posts</a></p>
+</section>
+{% endif %}
+{% endblock content %}

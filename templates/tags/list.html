@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Tags · {{ config.title }}{% endblock title %}
+
+{% block content %}
+<div class="wrap narrow">
+  <p class="crumb"><a href="{{ get_url(path='@/blog/_index.md') }}">Blog</a></p>
+  <h1>Tags</h1>
+  <ul class="post-list">
+    {% for term in terms -%}
+    <li>
+      <a href="{{ term.permalink }}">{{ term.name }}</a>
+      <span class="meta">{{ term.pages | length }} {% if term.pages | length == 1 %}post{% else %}posts{% endif %}</span>
+    </li>
+    {% endfor -%}
+  </ul>
+</div>
+{% endblock content %}

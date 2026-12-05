@@ -1,0 +1,59 @@
+{#-
+  The product page. Every file in content/products/ is rendered by this template.
+  Front matter fields are documented in README.md ("Add a product").
+-#}
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.extra.tagline }}{% endblock description %}
+
+{% block content %}
+{% set product = page %}
+<article>
+  <header class="product-header">
+    <div class="wrap">
+      <p class="crumb"><a href="{{ get_url(path='@/products/_index.md') }}">Products</a></p>
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.extra.tagline }}</p>
+      <dl class="facts">
+        <div>
+          <dt>Status</dt>
+          <dd>{% include "partials/status-badge.html" %}</dd>
+        </div>
+        <div>
+          <dt>Licence</dt>
+          <dd>{{ page.extra.licence }}</dd>
+        </div>
+        <div>
+          <dt>Price</dt>
+          <dd>Free of charge</dd>
+        </div>
+        {% if page.extra.replaces -%}
+        <div>
+          <dt>Alternative to</dt>
+          <dd>{{ page.extra.replaces }}</dd>
+        </div>
+        {%- endif %}
+      </dl>
+      {% if page.extra.repository -%}
+      <p><a class="button" href="{{ page.extra.repository }}">Source code on GitHub</a></p>
+      {%- endif %}
+    </div>
+  </header>
+
+  <section class="wrap">
+    <ul class="cards">
+      {% for item in page.extra.highlights -%}
+      <li class="card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </li>
+      {% endfor -%}
+    </ul>
+  </section>
+
+  <section class="wrap narrow prose">
+    {{ page.content | safe }}
+  </section>
+</article>
+{% endblock content %}

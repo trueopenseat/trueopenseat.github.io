@@ -1,0 +1,11 @@
+{#- Status badge. Expects `product`. An unknown status stops the build. -#}
+{%- set status = product.extra.status -%}
+{%- if status == "specification" -%}
+<span class="badge badge-spec">Specification</span>
+{%- elif status == "in development" -%}
+<span class="badge badge-dev">In development</span>
+{%- elif status == "released" -%}
+<span class="badge badge-released">Released</span>
+{%- else -%}
+{{ throw(message="Product '" ~ product.title ~ "': extra.status must be 'specification', 'in development' or 'released', not '" ~ status ~ "'") }}
+{%- endif -%}

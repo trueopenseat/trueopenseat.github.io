@@ -1,0 +1,21 @@
+base_url = "https://trueopenseat.github.io"
+title = "OpenSeat"
+description = "True open-source products, free of charge, for everyone."
+default_language = "en"
+
+compile_sass = true
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+    { name = "tags", feed = false },
+]
+
+[markdown]
+smart_punctuation = true
+
+[extra]
+# Shown next to the name in the header and on the home page.
+pronunciation = "/əu.pən'si:t/"
+github = "https://github.com/trueopenseat"

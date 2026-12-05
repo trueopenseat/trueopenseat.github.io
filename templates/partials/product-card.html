@@ -1,0 +1,9 @@
+{#- One product as a card. Expects a variable `product` (a page of content/products/). -#}
+<li class="card">
+  <p class="card-top">{% include "partials/status-badge.html" %}</p>
+  <h3><a href="{{ product.permalink }}">{{ product.title }}</a></h3>
+  <p>{{ product.extra.tagline }}</p>
+  {% if product.extra.replaces -%}
+  <p class="meta">An open-source alternative to {{ product.extra.replaces }}.</p>
+  {%- endif %}
+</li>
