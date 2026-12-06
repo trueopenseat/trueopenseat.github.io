@@ -10,7 +10,7 @@
     {% for post in paginator.pages -%}
     <li>
       <time class="meta" datetime="{{ post.date }}">{{ post.date | date(format="%-d %B %Y") }}</time>
-      <h2><a href="{{ post.permalink }}">{{ post.title }}</a></h2>
+      <h2><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h2>
       {% if post.description %}<p>{{ post.description }}</p>{% endif %}
     </li>
     {% endfor -%}
@@ -21,8 +21,8 @@
 
   {% if paginator.previous or paginator.next %}
   <nav class="pager" aria-label="Pages">
-    {% if paginator.previous %}<a href="{{ paginator.previous }}">Newer posts</a>{% else %}<span></span>{% endif %}
-    {% if paginator.next %}<a href="{{ paginator.next }}">Older posts</a>{% endif %}
+    {% if paginator.previous %}<a href="{{ paginator.previous | safe }}">Newer posts</a>{% else %}<span></span>{% endif %}
+    {% if paginator.next %}<a href="{{ paginator.next | safe }}">Older posts</a>{% endif %}
   </nav>
   {% endif %}
 </div>

@@ -12,7 +12,7 @@
 <article>
   <header class="product-header">
     <div class="wrap">
-      <p class="crumb"><a href="{{ get_url(path='@/products/_index.md') }}">Products</a></p>
+      <p class="crumb"><a href="{{ get_url(path='@/products/_index.md') | safe }}">Products</a></p>
       <h1>{{ page.title }}</h1>
       <p class="lead">{{ page.extra.tagline }}</p>
       <dl class="facts">
@@ -36,7 +36,7 @@
         {%- endif %}
       </dl>
       {% if page.extra.repository -%}
-      <p><a class="button" href="{{ page.extra.repository }}">Source code on GitHub</a></p>
+      <p><a class="button" href="{{ page.extra.repository | safe }}">Source code on GitHub</a></p>
       {%- endif %}
     </div>
   </header>
@@ -46,7 +46,7 @@
       {% for item in page.extra.highlights -%}
       <li class="card">
         <h3>{{ item.title }}</h3>
-        <p>{{ item.text }}</p>
+        <p>{{ item.text | markdown(inline=true) | safe }}</p>
       </li>
       {% endfor -%}
     </ul>

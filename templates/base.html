@@ -6,14 +6,14 @@
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
-  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} blog" href="{{ get_url(path='atom.xml') }}">
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) | safe }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} blog" href="{{ get_url(path='atom.xml') | safe }}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="wordmark" href="{{ get_url(path='/') }}">
+      <a class="wordmark" href="{{ get_url(path='/') | safe }}">
         <span class="wordmark-name">{{ config.title }}</span>
         <span class="wordmark-ipa" aria-label="pronounced open seat">{{ config.extra.pronunciation }}</span>
       </a>
@@ -22,12 +22,12 @@
         {%- set root = get_section(path="_index.md") -%}
         {%- for p in root.pages -%}
           {%- if p.slug == "manifesto" %}
-        <a href="{{ p.permalink }}">Manifesto</a>
+        <a href="{{ p.permalink | safe }}">Manifesto</a>
           {%- endif -%}
         {%- endfor %}
-        <a href="{{ get_url(path='@/products/_index.md') }}">Products</a>
-        <a href="{{ get_url(path='@/blog/_index.md') }}">Blog</a>
-        <a href="{{ config.extra.github }}">GitHub</a>
+        <a href="{{ get_url(path='@/products/_index.md') | safe }}">Products</a>
+        <a href="{{ get_url(path='@/blog/_index.md') | safe }}">Blog</a>
+        <a href="{{ config.extra.github | safe }}">GitHub</a>
       </nav>
     </div>
   </header>
@@ -44,8 +44,8 @@
         site code and the products are licensed Apache-2.0.
       </p>
       <p>
-        <a href="{{ config.extra.github }}">GitHub</a> ·
-        <a href="{{ get_url(path='atom.xml') }}">Blog feed</a>
+        <a href="{{ config.extra.github | safe }}">GitHub</a> ·
+        <a href="{{ get_url(path='atom.xml') | safe }}">Blog feed</a>
       </p>
     </div>
   </footer>

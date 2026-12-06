@@ -12,10 +12,10 @@
     <p class="hero-actions">
       {%- for p in section.pages -%}
         {%- if p.slug == "manifesto" %}
-      <a class="button" href="{{ p.permalink }}">Read the manifesto</a>
+      <a class="button" href="{{ p.permalink | safe }}">Read the manifesto</a>
         {%- endif -%}
       {%- endfor %}
-      <a class="button button-quiet" href="{{ get_url(path='@/products/_index.md') }}">See the products</a>
+      <a class="button button-quiet" href="{{ get_url(path='@/products/_index.md') | safe }}">See the products</a>
     </p>
   </div>
 </section>
@@ -54,12 +54,12 @@
   <ul class="post-list">
     {% for post in blog.pages | slice(end=3) -%}
     <li>
-      <a href="{{ post.permalink }}">{{ post.title }}</a>
+      <a href="{{ post.permalink | safe }}">{{ post.title }}</a>
       <time class="meta" datetime="{{ post.date }}">{{ post.date | date(format="%-d %B %Y") }}</time>
     </li>
     {% endfor -%}
   </ul>
-  <p><a href="{{ blog.permalink }}">All posts</a></p>
+  <p><a href="{{ blog.permalink | safe }}">All posts</a></p>
 </section>
 {% endif %}
 {% endblock content %}

@@ -4,12 +4,12 @@
 
 {% block content %}
 <div class="wrap narrow">
-  <p class="crumb"><a href="{{ get_url(path='@/blog/_index.md') }}">Blog</a></p>
+  <p class="crumb"><a href="{{ get_url(path='@/blog/_index.md') | safe }}">Blog</a></p>
   <h1>Posts tagged “{{ term.name }}”</h1>
   <ul class="post-list">
     {% for post in term.pages -%}
     <li>
-      <a href="{{ post.permalink }}">{{ post.title }}</a>
+      <a href="{{ post.permalink | safe }}">{{ post.title }}</a>
       <time class="meta" datetime="{{ post.date }}">{{ post.date | date(format="%-d %B %Y") }}</time>
     </li>
     {% endfor -%}
