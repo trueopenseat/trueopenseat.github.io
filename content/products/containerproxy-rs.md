@@ -5,7 +5,7 @@ weight = 1
 [extra]
 group = "App serving"
 tagline = "An engine that starts the containers of an application and proxies HTTP and WebSocket traffic into them."
-status = "in development"
+status = "released"
 repository = "https://github.com/trueopenseat/containerproxy-rs"
 licence = "Apache-2.0"
 
@@ -35,6 +35,16 @@ text = "Counters for every event, a list of recent events for an admin page, and
 containerproxy-rs is a library, not a server. A server that hosts data
 applications for signed-in users builds on it;
 [appproxy-rs](@/products/appproxy-rs.md) is that server.
+
+## Install
+
+Version 0.1.0 is on [crates.io](https://crates.io/crates/containerproxy):
+
+```sh
+cargo add containerproxy
+cargo add containerproxy-docker       # or containerproxy-kubernetes
+cargo add containerproxy-sqlite       # optional: keep state in a file
+```
 
 ## Where it stands
 

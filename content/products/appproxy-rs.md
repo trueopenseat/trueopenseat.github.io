@@ -5,7 +5,7 @@ weight = 2
 [extra]
 group = "App serving"
 tagline = "Serves containerised data applications to signed-in users, one instance per user."
-status = "in development"
+status = "released"
 repository = "https://github.com/trueopenseat/appproxy-rs"
 licence = "Apache-2.0"
 
@@ -41,7 +41,14 @@ which starts the containers and proxies traffic into them. It is developed
 specification first: one written case per behaviour, and the build runs every
 case.
 
-## Where it stands
+## Install
 
-The server runs and signs people in, but there is no release yet: you build it
-from source or build the container image yourself.
+Version 0.1.0 is on [crates.io](https://crates.io/crates/appproxy). This
+builds the server, `appproxyd`:
+
+```sh
+cargo install appproxy
+```
+
+The repository also has a `Dockerfile` for a container image, a Helm chart and
+the operator's manifests.
