@@ -39,7 +39,7 @@ text = "`openseat-hub check` attempts every forbidden action on the host at hand
 ## Where it stands
 
 The Hub is not released yet. You build it from source, or build the package
-yourself. It is installed and fully tested on Ubuntu 24.04 x86_64 only.
+yourself. It is installed and fully tested on Ubuntu 24.04 (`x86_64`) only.
 
 It is not yet a security boundary: nobody but its authors has read the parts
 that isolate applications, and nothing is signed. Before you use it for code

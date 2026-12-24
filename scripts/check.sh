@@ -51,6 +51,7 @@ for file in "$root"/content/products/*.md; do
 done
 lacks products/studio/index.html "github.com/trueopenseat/openseat-studio"
 contains products/hub/index.html "https://trueopenseat.github.io/openseat/"
+lacks products/hub/index.html "×"
 
 # Blog, tags, feed
 exists blog/index.html
