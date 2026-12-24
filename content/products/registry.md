@@ -3,6 +3,7 @@ title = "OpenSeat Registry"
 weight = 2
 
 [extra]
+group = "Platform"
 tagline = "A package registry and supply-chain gate for R, Python, Julia, npm and agent plugins."
 status = "in development"
 repository = "https://github.com/trueopenseat/openseat-registry"
@@ -22,7 +23,7 @@ text = "Ask for a repository as it was on a given day, so a build can be repeate
 
 [[extra.highlights]]
 title = "One host or many"
-text = "Runs as one process on SQLite, or as several replicas over Postgres and S3."
+text = "Runs as one process on SQLite, or as several replicas over Postgres and S3. It is packaged as `.deb`, `.rpm`, a container image and a static binary."
 +++
 
 ## Where it stands

@@ -1,0 +1,22 @@
+{#-
+  The product list, one block per group. Expects `products`: the section of
+  content/products/. The groups and their order are in its front matter
+  (extra.groups); a product names its group in extra.group.
+-#}
+{%- set group_names = products.extra.groups | map(attribute="name") -%}
+{%- for product in products.pages -%}
+  {%- if product.extra.group not in group_names -%}
+    {{ throw(message="Product '" ~ product.title ~ "': extra.group '" ~ product.extra.group ~ "' is not one of the groups in content/products/_index.md") }}
+  {%- endif -%}
+{%- endfor -%}
+{% for group in products.extra.groups %}
+<section class="product-group">
+  <h3 class="group-title">{{ group.name }}</h3>
+  <p class="group-text">{{ group.text }}</p>
+  <ul class="cards">
+    {% for product in products.pages | filter(attribute="extra.group", value=group.name) -%}
+    {% include "partials/product-card.html" %}
+    {% endfor -%}
+  </ul>
+</section>
+{% endfor %}

@@ -9,10 +9,7 @@
   {% if section.content %}
   <div class="prose lead-prose">{{ section.content | safe }}</div>
   {% endif %}
-  <ul class="cards">
-    {% for product in section.pages -%}
-    {% include "partials/product-card.html" %}
-    {% endfor -%}
-  </ul>
+  {% set products = section %}
+  {% include "partials/product-groups.html" %}
 </div>
 {% endblock content %}

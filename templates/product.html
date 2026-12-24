@@ -35,8 +35,15 @@
         </div>
         {%- endif %}
       </dl>
-      {% if page.extra.repository -%}
-      <p><a class="button" href="{{ page.extra.repository | safe }}">Source code on GitHub</a></p>
+      {% if page.extra.docs or page.extra.repository -%}
+      <p class="hero-actions">
+        {% if page.extra.docs -%}
+        <a class="button" href="{{ page.extra.docs | safe }}">Documentation</a>
+        {%- endif %}
+        {% if page.extra.repository -%}
+        <a class="button{% if page.extra.docs %} button-quiet{% endif %}" href="{{ page.extra.repository | safe }}">Source code on GitHub</a>
+        {%- endif %}
+      </p>
       {%- endif %}
     </div>
   </header>

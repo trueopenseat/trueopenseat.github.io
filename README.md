@@ -56,11 +56,13 @@ title = "OpenSeat Example"
 weight = 4                      # position in the product list
 
 [extra]
+group = "Platform"              # required: one of the groups in content/products/_index.md
 tagline = "One sentence that says what it does."        # required
 status = "specification"        # required: "specification", "in development" or "released"
 licence = "Apache-2.0"          # required
 replaces = "Some Product"       # optional
 repository = "https://github.com/trueopenseat/example"  # optional; public repositories only
+docs = "https://trueopenseat.github.io/example/"        # optional; the product's own documentation site
 
 [[extra.highlights]]            # required, one block per card
 title = "Short title"
@@ -68,8 +70,9 @@ text = "One or two sentences."
 +++
 ```
 
-A missing required field or an unknown status stops the build with a message
-that names the field. Add the new page to the loop in `scripts/check.sh`.
+A missing required field, an unknown status or an unknown group stops the build
+with a message that names the field. The groups of the product list, and
+their order, are in the front matter of `content/products/_index.md`.
 
 ## Publish the manifesto
 

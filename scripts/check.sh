@@ -41,13 +41,16 @@ else
   contains index.html "/manifesto/"
 fi
 
-# Products
-for product in hub registry studio; do
+# Products: every file of content/products/ has a page and a card on both lists.
+for file in "$root"/content/products/*.md; do
+  product="$(basename "$file" .md)"
+  [ "$product" = "_index" ] && continue
   exists "products/$product/index.html"
-  contains index.html "/products/$product/"
-  contains products/index.html "/products/$product/"
+  contains index.html "/products/$product/\""
+  contains products/index.html "/products/$product/\""
 done
 lacks products/studio/index.html "github.com/trueopenseat/openseat-studio"
+contains products/hub/index.html "https://trueopenseat.github.io/openseat/"
 
 # Blog, tags, feed
 exists blog/index.html

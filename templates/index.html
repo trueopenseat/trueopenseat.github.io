@@ -40,11 +40,7 @@
 {% set products = get_section(path="products/_index.md") %}
 <section class="wrap">
   <h2 class="section-title">Products</h2>
-  <ul class="cards">
-    {% for product in products.pages -%}
-    {% include "partials/product-card.html" %}
-    {% endfor -%}
-  </ul>
+  {% include "partials/product-groups.html" %}
 </section>
 
 {% set blog = get_section(path="blog/_index.md") %}
